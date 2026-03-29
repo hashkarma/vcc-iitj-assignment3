@@ -1,0 +1,32 @@
+gateway-service 0.0.2.15 192.168.56.6 172.17.0.1 fd17:625c:f037:2:afea:da06:98d5:6198 fd17:625c:f037:2:a00:27ff:fe44:3c99 fd0a:1458:12c1:9ff0:7d33:8cee:8cae:75eb fd0a:1458:12c1:9ff0:3c1c:9025:d70c:fd3a 
+
+customer-service 10.0.2.15 192.168.56.5 172.17.0.1 fd17:625c:f037:2:5964:6715:7425:bed4 fd17:625c:f037:2:a00:27ff:fe44:3c99 fd0a:1458:12c1:9ff0:c7d9:e8bb:49c8:a0b4 fd0a:1458:12c1:9ff0:adf:ba02:d732:2f30 
+
+order-service 10.0.2.15 192.168.56.2 172.17.0.1 fd17:625c:f037:2:4763:d4d1:591f:dc48 fd17:625c:f037:2:a00:27ff:fe44:3c99 fd0a:1458:12c1:9ff0:d174:b7b4:fd4d:8ec8 fd0a:1458:12c1:9ff0:8870:fed3:cffb:5c8e
+
+gateway-service :192.168.56.6
+customer-service :192.168.56.5
+order-service : 192.168.56.2
+
+curl http://192.168.56.2:9100/metrics | head
+curl http://192.168.56.5:9100/metrics | head
+
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'gateway-service'
+    static_configs:
+      - targets: ['192.168.56.6:9100']
+
+  - job_name: 'order-service'
+    static_configs:
+      - targets: ['192.168.56.2:9100']
+
+  - job_name: 'customer-service'
+    static_configs:
+      - targets: ['192.168.56.5:9100']
